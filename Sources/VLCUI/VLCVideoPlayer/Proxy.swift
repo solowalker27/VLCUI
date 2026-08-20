@@ -150,6 +150,16 @@ public extension VLCVideoPlayer {
             mediaPlayer.fastForward(atRate: newRate)
         }
 
+        /// Set the player volume.
+        public func setVolume(_ volume: Int32) {
+            mediaPlayer?.audio?.volume = volume
+        }
+
+        /// Mute or unmute the player audio.
+        public func setMuted(_ muted: Bool) {
+            mediaPlayer?.audio?.isMuted = muted
+        }
+
         /// Set the player time.
         @available(iOS, deprecated: 16.0, message: "Use `Duration` typed functions instead")
         @available(tvOS, deprecated: 16.0, message: "Use `Duration` typed functions instead")
